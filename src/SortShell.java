@@ -1,33 +1,28 @@
 public class SortShell {
+
     public SortShell(){
-        System.out.println("Estudiante : Bryan Barros");
-        System.out.println("--Método Shell--");
+        System.out.println("-----Metodo Shell-----");
+        System.out.println("Estudiante: Bryan Barros");
     }
 
     public void sort(int[] numeros,boolean ase){
         int n = numeros.length;
-        int comparaciones = 1;
-
-        for (int gap = n/2 ; gap > 0 ; gap/= 2){
-            int cambios = 0;
-            // 1I =  gap = 4
-            for (int i = gap; i < n ; i++){
-                // 1I -> i = 4 < 0 
+        int cambios = 1;
+        for (int gap = n/2; gap>=1; gap/=2) {
+            cambios++;
+            for (int i = gap; i < n; i++) {
+                cambios++;
                 int temp = numeros[i];
-                //1I -> 1II -> temp = 9 ; j = 4
-                int j = i ;
-                comparaciones++;
-                while(j >= gap && numeros[j - gap ] > temp){
-                    numeros[j] = numeros[j-gap];
-                    j -= gap ;
-                    cambios ++ ;
-                    comparaciones++;
+                int j = i;
+                while (j >= gap && numeros[j-gap] > temp) {
+                    numeros[j]= numeros[j - gap];
+                    j-=gap;
                 }
                 numeros[j] = temp;
+                cambios++;
             }
-            comparaciones++;
         }
-        System.out.println();
-        System.out.println("Comparaciones: " + comparaciones);
+        System.out.println("\nCambios:" + cambios);
+        
     }
 }
